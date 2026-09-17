@@ -1,0 +1,33 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+  <section class="page-intro section-shell">
+    <p class="eyebrow">About us</p>
+    <h1>We turn complexity into clarity.</h1>
+    <p class="lead">{{ company.summary }}</p>
+  </section>
+
+  <section class="section-shell info-grid">
+    <article class="panel">
+      <span class="kicker">Mission</span>
+      <h2>Purpose-built digital systems.</h2>
+      <p>{{ mission }}</p>
+    </article>
+
+    <article class="panel">
+      <span class="kicker">Approach</span>
+      <h2>Practical, measurable, scalable.</h2>
+      <ul class="check-list">
+        {% for item in principles %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="panel">
+      <span class="kicker">Impact</span>
+      <h2>Designed for growth and resilience.</h2>
+      <p>From internal optimisation to customer-facing products, we build technology that helps teams operate with more confidence and less friction.</p>
+    </article>
+  </section>
+{% endblock %}
