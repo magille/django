@@ -1,0 +1,19 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+  <section class="page-intro section-shell">
+    <p class="eyebrow">Services</p>
+    <h1>Engineering the systems behind smarter growth.</h1>
+    <p class="lead">Practical, outcome-focused services designed for ambitious businesses operating in a fast-moving digital world.</p>
+  </section>
+
+  <section class="section-shell grid service-grid">
+    {% for service in services %}
+      <article class="service-card">
+        <span class="card-index">0{{ forloop.counter }}</span>
+        <h2>{{ service.title }}</h2>
+        <p>{{ service.description }}</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

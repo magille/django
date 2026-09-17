@@ -1,0 +1,1 @@
+"""Django Platforms project package."""

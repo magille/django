@@ -1,0 +1,222 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+  <section id="home" class="hero section-shell reveal">
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> AI engineering • software • strategy</p>
+      <h1>Technology that gives <span class="gradient-text">ambition</span> an unfair advantage.</h1>
+      <p class="lead">{{ company.summary }}</p>
+      <div class="cta-row">
+        <a class="btn primary" href="{% url 'services' %}">Explore services <span>↗</span></a>
+        <a class="btn secondary" href="{% url 'contact' %}">Talk to us</a>
+      </div>
+      <ul class="mini-stats">
+        <li>
+          <strong>AI-first</strong>
+          <span>Product thinking</span>
+        </li>
+        <li>
+          <strong>Scalable</strong>
+          <span>Systems design</span>
+        </li>
+        <li>
+          <strong>Reliable</strong>
+          <span>Delivery focus</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="visual-panel">
+        <div class="signal signal-one"></div>
+        <div class="signal signal-two"></div>
+        <div class="status-card floating-card">
+          <span class="status-label">Engineering focus</span>
+          <h3>Modern software that moves business forward.</h3>
+        </div>
+        <div class="feature-list">
+          {% for item in featured_services %}
+            <span>{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="logo-marquee section-shell reveal" aria-label="Technology capabilities">
+    <span>Trusted technology partner</span>
+    <div class="marquee-track">
+      <strong>SOFTWARE</strong><i>✦</i><strong>AI SYSTEMS</strong><i>✦</i><strong>CLOUD</strong><i>✦</i><strong>AUTOMATION</strong><i>✦</i><strong>DATA</strong><i>✦</i>
+      <strong>SOFTWARE</strong><i>✦</i><strong>AI SYSTEMS</strong><i>✦</i><strong>CLOUD</strong><i>✦</i><strong>AUTOMATION</strong><i>✦</i><strong>DATA</strong><i>✦</i>
+    </div>
+  </div>
+
+  <section id="about" class="section-shell page-intro reveal">
+    <p class="eyebrow">About us</p>
+    <h2>We turn complexity into clarity.</h2>
+    <p class="lead">{{ company.summary }}</p>
+    <div class="info-grid">
+      <article class="panel glow-card">
+        <span class="kicker">Mission</span>
+        <h3>Purpose-built digital systems.</h3>
+        <p>{{ mission }}</p>
+      </article>
+      <article class="panel glow-card">
+        <span class="kicker">Approach</span>
+        <h3>Practical, measurable, scalable.</h3>
+        <ul class="check-list">
+          {% for item in principles %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="services" class="section-shell page-intro reveal">
+    <p class="eyebrow">Services</p>
+    <h2>Engineering the systems behind smarter growth.</h2>
+    <p class="lead">Practical, outcome-focused services designed for ambitious businesses operating in a fast-moving digital world.</p>
+    <div class="grid service-grid">
+      {% for service in services %}
+        <article class="service-card glow-card">
+          <span class="card-index">0{{ forloop.counter }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="clients" class="section-shell clients-section reveal" aria-labelledby="clients-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Trusted collaboration</p>
+        <h2 id="clients-title">Built with ambitious teams.</h2>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous client">←</button>
+        <button class="carousel-button" type="button" data-carousel-next aria-label="Next client">→</button>
+      </div>
+    </div>
+
+    <div class="client-carousel" data-carousel aria-roledescription="carousel">
+      <div class="client-track">
+        {% for client in clients %}
+          <article class="client-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ clients|length }}">
+            {% if client.url %}
+              <a class="client-card" href="{{ client.url }}" target="_blank" rel="noopener noreferrer">
+            {% else %}
+              <div class="client-card">
+            {% endif %}
+                <div class="client-logo">
+                  {% if client.logo %}
+                    <img src="{{ client.logo }}" alt="{{ client.name }} logo" />
+                  {% else %}
+                    <span>LOGO</span>
+                  {% endif %}
+                </div>
+                <div>
+                  <span class="client-platform">{{ client.platform }}</span>
+                  <h3>{{ client.name }}</h3>
+                  <span class="client-link">{% if client.url %}View profile ↗{% else %}Logo coming soon{% endif %}</span>
+                </div>
+            {% if client.url %}
+              </a>
+            {% else %}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+      <div class="carousel-dots" data-carousel-dots aria-label="Choose a client"></div>
+    </div>
+    <p class="carousel-note">Technology and digital experiences delivered for ambitious organisations.</p>
+  </section>
+
+  <section id="remarks" class="section-shell remarks-section reveal" aria-labelledby="remarks-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Client remarks</p>
+        <h2 id="remarks-title">Good work should be felt.</h2>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-button" type="button" data-remarks-prev aria-label="Previous client remark">←</button>
+        <button class="carousel-button" type="button" data-remarks-next aria-label="Next client remark">→</button>
+      </div>
+    </div>
+    <div class="remarks-carousel" data-remarks-carousel aria-roledescription="carousel">
+      <div class="remarks-track">
+        {% for remark in remarks %}
+          <article class="remark-slide" data-remark-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ remarks|length }}">
+            <blockquote class="remark-card">
+              <span class="quote-mark">“</span>
+              <p>{{ remark.quote }}</p>
+              <footer>
+                <strong>{{ remark.name }}</strong>
+                <span>{{ remark.role }}</span>
+              </footer>
+            </blockquote>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="carousel-dots" data-remarks-dots aria-label="Choose a client remark"></div>
+    </div>
+    <p class="carousel-note">Share client feedback and we’ll turn it into a featured remark.</p>
+  </section>
+
+  <section class="values-banner section-shell reveal">
+    <div>
+      <p class="eyebrow">The Django difference</p>
+      <h2>Built for the bold moves.</h2>
+      <p class="lead">We bring strategic thinking, beautiful interfaces, and production-grade engineering into one focused team.</p>
+    </div>
+    <a class="btn secondary" href="{% url 'projects' %}">See our projects <span>↗</span></a>
+  </section>
+
+  <section id="contact" class="section-shell page-intro reveal">
+    <p class="eyebrow">Contact</p>
+    <h2>Let’s build what’s next.</h2>
+    <p class="lead">We'd love to hear about your next digital challenge and explore how technology can create measurable value.</p>
+    <div class="contact-layout">
+      <div class="contact-panel panel">
+        <ul class="contact-list">
+          <li>
+            <strong>Address</strong>
+            <span>{{ contact_info.location }}</span>
+          </li>
+          <li>
+            <strong>Phone</strong>
+            {% for phone in contact_info.phones %}
+              <a href="tel:{{ phone }}">{{ phone }}</a>
+            {% endfor %}
+          </li>
+          <li>
+            <strong>Email address</strong>
+            {% for email in contact_info.emails %}
+              <a href="mailto:{{ email }}">{{ email }}</a>
+            {% endfor %}
+          </li>
+          <li>
+            <strong>Working</strong>
+            <span>{{ contact_info.working_days }}</span>
+            <span>{{ contact_info.working_hours }}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="map-card panel">
+        <iframe
+          title="Django Platforms Limited office location"
+          src="https://www.google.com/maps?q=KV+House+2nd+Floor,+Tegeta,+Dar+es+Salaam,+Tanzania&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KV+House+2nd+Floor%2C+Tegeta%2C+Dar+es+Salaam%2C+Tanzania" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

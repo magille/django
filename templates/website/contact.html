@@ -1,0 +1,47 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+  <section class="page-intro section-shell">
+    <p class="eyebrow">Contact</p>
+    <h1>Let’s build what’s next.</h1>
+    <p class="lead">We'd love to hear about your next digital challenge and explore how technology can create measurable value.</p>
+  </section>
+
+  <section class="section-shell contact-layout">
+    <div class="contact-panel panel">
+      <ul class="contact-list">
+        <li>
+          <strong>Address</strong>
+          <span>{{ contact_info.location }}</span>
+        </li>
+        <li>
+          <strong>Phone</strong>
+          {% for phone in contact_info.phones %}
+            <a href="tel:{{ phone }}">{{ phone }}</a>
+          {% endfor %}
+        </li>
+        <li>
+          <strong>Email address</strong>
+          {% for email in contact_info.emails %}
+            <a href="mailto:{{ email }}">{{ email }}</a>
+          {% endfor %}
+        </li>
+        <li>
+          <strong>Working</strong>
+          <span>{{ contact_info.working_days }}</span>
+          <span>{{ contact_info.working_hours }}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="map-card panel">
+      <iframe
+        title="Django Platforms Limited office location"
+        src="https://www.google.com/maps?q=KV+House+2nd+Floor,+Tegeta,+Dar+es+Salaam,+Tanzania&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KV+House+2nd+Floor%2C+Tegeta%2C+Dar+es+Salaam%2C+Tanzania" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+    </div>
+  </section>
+{% endblock %}

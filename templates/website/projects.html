@@ -1,0 +1,36 @@
+{% extends 'website/base.html' %}
+
+{% block content %}
+  <section class="page-intro section-shell">
+    <p class="eyebrow">Selected work</p>
+    <h1>Projects built for real-world impact.</h1>
+    <p class="lead">Explore the digital products, platforms, and transformation stories delivered by Django Platforms Limited.</p>
+  </section>
+
+  <section class="project-grid section-shell" aria-label="Projects">
+    {% for project in projects %}
+      <article class="project-card">
+        <div class="project-art">
+          <span>{{ project.category }}</span>
+          <strong>DP</strong>
+        </div>
+        <div class="project-content">
+          <span class="kicker">{{ project.category }}</span>
+          <h2>{{ project.title }}</h2>
+          <p>{{ project.description }}</p>
+          {% if project.url %}
+            <a class="btn secondary" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">View project ↗</a>
+          {% else %}
+            <span class="project-placeholder">Project details coming soon</span>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="project-cta panel">
+    <p class="eyebrow">Have a project in mind?</p>
+    <h2>Let’s make your next build the one people remember.</h2>
+    <a class="btn primary" href="{% url 'home' %}#contact">Start a conversation</a>
+  </section>
+{% endblock %}
